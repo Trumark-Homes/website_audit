@@ -224,6 +224,7 @@
     <button class="tab" type="button" role="tab" data-tab="overview" aria-selected="true">Overview</button>
     <button class="tab" type="button" role="tab" data-tab="division" aria-selected="false">Division Audit</button>
     <button class="tab" type="button" role="tab" data-tab="corporate" aria-selected="false">Corporate</button>
+    <button class="tab" type="button" role="tab" data-tab="criteria" aria-selected="false">Audit Criteria</button>
   </nav>
 
   <div class="controls" id="filters">
@@ -250,6 +251,43 @@
   </div>
 
   <section class="panel" id="tab-overview" role="tabpanel" data-tab="overview">
+  <section class="card" id="what-we-check">
+    <h2>What we check</h2>
+    <p class="note">Every division's pages are checked against the Trumark standard. The rules depend on whether a community is Coming Soon or actively selling.</p>
+    <table class="cov">
+      <thead><tr><th scope="col">Page type</th><th scope="col">What we check</th></tr></thead>
+      <tbody>
+        <tr><td>Community</td><td>Hero gallery size, FAQs and pre-qualification, description, Explore the Area, listings, video, site map, sales office, contact, and syndication</td></tr>
+        <tr><td>Neighborhood</td><td>Hero, description, available homes, floor plans, site map, and included features</td></tr>
+        <tr><td>Plan</td><td>Hero, plan description, plan assets, floor plan, available homes, and additional floor plans</td></tr>
+        <tr><td>Available home</td><td>Hero, description, plan assets and floor plan, accuracy and upkeep, and syndication</td></tr>
+      </tbody>
+    </table>
+    <h3 class="sub-h">Across all pages</h3>
+    <ul>
+      <li><b>Fair Housing and image rights:</b> no stock photos used as lead visuals.</li>
+      <li><b>Lead capture:</b> forms work and lender details are present.</li>
+      <li><b>Archived links:</b> old community links that redirect or fail.</li>
+      <li><b>Syndication feed:</b> home data matches the Zillow feed, when a feed is supplied.</li>
+    </ul>
+    <h3 class="sub-h">Selling status sets the rules</h3>
+    <table class="cov">
+      <thead><tr><th scope="col">Status</th><th scope="col">Gallery</th><th scope="col">Sales office hours</th><th scope="col">Site map</th></tr></thead>
+      <tbody>
+        <tr><td>Coming Soon</td><td>5–10 images</td><td>"Coming Soon!"</td><td>Not required</td></tr>
+        <tr><td>Actively selling</td><td>22–27 images for communities; 22 or more for neighborhoods, plans and available homes</td><td>Day ranges with times</td><td>Required</td></tr>
+      </tbody>
+    </table>
+    <h3 class="sub-h">Exceptions and manual checks</h3>
+    <ul>
+      <li>Coming Soon pages may use renderings or proxy images. Shared images marked "Representative Photos" are allowed. Fair Housing has no exceptions.</li>
+      <li>Some items need a person to check. They are recorded in the audit log but not scored.</li>
+    </ul>
+    <p class="note">Each finding gets one priority: <b>High</b> (fix within 2 business days), <b>Medium</b> (next review), <b>Low</b> (within 30 days), or <b>Decision Needed</b> (a leader must decide).</p>
+  </section>
+  </section>
+
+  <section class="panel" id="tab-division" role="tabpanel" data-tab="division" hidden>
   <header class="head" id="summary">
     <p class="mark">Trumark <span>Homes</span></p>
     <p class="eyebrow">Website audit · Run 2 · scanned <span id="run-date">—</span></p>
@@ -261,7 +299,6 @@
     </div>
     <p class="scope"><b id="scope-pages">—</b> pages scanned across <b id="scope-comms">—</b> communities and neighborhoods. Colorado is the only division scanned so far.</p>
   </header>
-
 
   <div class="tiles" id="tiles">
     <button class="tile" type="button" data-prio="No Change" aria-pressed="false"><span class="tile-label">No Change</span><span class="tile-num" data-k="No Change">—</span><span class="tile-sub">Checks that meet the standard</span><span class="tile-note">Nothing to fix</span></button>
@@ -297,22 +334,6 @@
         <ul class="feed" id="feed"></ul>
       </div>
     </div>
-  </section>
-
-  </section>
-
-  <section class="panel" id="tab-division" role="tabpanel" data-tab="division" hidden>
-  <section class="card" id="what-we-check">
-    <h2>What we check</h2>
-    <p class="note">Each division's pages are checked against the same standard. Pages are grouped by type:</p>
-    <ul>
-      <li><b>Community</b> and <b>Neighborhood</b> pages</li>
-      <li><b>Plan</b> and <b>Available Home</b> pages</li>
-      <li><b>Incentive</b> pages, including rates and disclaimers</li>
-      <li><b>Pre-Qualify / FAQ</b> pages and lender details</li>
-      <li><b>Site-wide</b> items that appear on every page</li>
-    </ul>
-    <p class="note">Each finding gets one priority: <b>High</b> (fix within 2 business days), <b>Medium</b> (next review), <b>Low</b> (within 30 days), or <b>Decision Needed</b> (a leader must decide).</p>
   </section>
 
   <section class="card" id="fix-list">
@@ -421,6 +442,12 @@
     <button class="btn primary" type="button" id="dl-deck">Download presentation (.pptx)</button>
   </section>
 
+  <section class="card" id="comments">
+    <h2>Division comments</h2>
+    <p class="note">Notes divisions have left for Corporate, newest first. Covers every division, whatever the filters are set to.</p>
+    <ul class="feed" id="comment-feed"></ul>
+  </section>
+
   <section class="card" id="by-area">
     <h2>Open items by check area</h2>
     <p class="note">Where the remaining work sits for the current division and community.</p>
@@ -439,6 +466,50 @@
     </div>
   </section>
   </section>
+  <section class="panel" id="tab-criteria" role="tabpanel" data-tab="criteria" hidden>
+    <section class="card" id="criteria">
+      <h2>Audit criteria</h2>
+      <p class="note">The standard every division page is checked against. Based on the Trumark Website Audit Template (rev. 01/07/26) and the Division Website Audit Checklist, with the Trumark Homes Style Guide (Jan 2026).</p>
+      <p><a class="btn primary" href="downloads/audit-criteria.md" download>Download the full criteria (Markdown)</a></p>
+      <h3 class="sub-h">How each check is marked</h3>
+      <table class="cov">
+        <thead><tr><th scope="col">Mark</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>AUTO</td><td>Checked automatically from the live page.</td></tr>
+          <tr><td>AUTO*</td><td>Checked automatically, with a known limit. The finding is reported with that caveat.</td></tr>
+          <tr><td>HUMAN</td><td>Needs a person to check. Never reported as a pass or a fail.</td></tr>
+        </tbody>
+      </table>
+      <h3 class="sub-h">Selling status sets the rules</h3>
+      <table class="cov">
+        <thead><tr><th scope="col">Status</th><th scope="col">Gallery</th><th scope="col">Sales office hours</th><th scope="col">Site map</th></tr></thead>
+        <tbody>
+          <tr><td>Coming Soon</td><td>5–10 images: overview, amenities, lifestyle, then renderings</td><td>"Coming Soon!"</td><td>Not required</td></tr>
+          <tr><td>Actively selling</td><td>22–27 images for communities; 22 or more for neighborhoods, plans and available homes</td><td>Day ranges with times, such as "Mon-Tues: 10am-6pm"</td><td>Required</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Actively selling covers Now Selling, Models Now Open, Models Now Selling, Final Opportunity, and Newly Priced Homes.</p>
+      <h3 class="sub-h">Standing exceptions</h3>
+      <p class="note">These are not reported as failures:</p>
+      <ul>
+        <li>Coming Soon communities using renderings or proxy images of similar product.</li>
+        <li>Shared assets between communities, where the description says "Representative Photos."</li>
+        <li>Available Homes caption format is forward-looking only. Existing images are not failed.</li>
+        <li>Any community on the exceptions list for the current week.</li>
+      </ul>
+      <p class="note">These exceptions do not apply to Fair Housing checks. A Coming Soon community may use renderings, but it may not lead with stock photography.</p>
+      <h3 class="sub-h">Priority and escalation</h3>
+      <table class="cov">
+        <thead><tr><th scope="col">Level</th><th scope="col">What it means</th></tr></thead>
+        <tbody>
+          <tr><td>P1</td><td>Revenue or compliance risk: losing leads or creating compliance exposure now. Includes Fair Housing and image-rights failures, broken lead capture, and wrong pricing.</td></tr>
+          <tr><td>P2</td><td>Conversion drag: the page works but underperforms. Includes thin galleries, missing video, and weak descriptions.</td></tr>
+          <tr><td>P3</td><td>Polish and SEO: a quality and search problem that does not cost a lead this week. Includes alt text, caption format, and character overruns.</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Any finding present in three consecutive weekly audits moves up one level. Fair Housing findings are not escalated. They open at P1 and go to the division marketing manager straight away.</p>
+    </section>
+  </section>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
@@ -450,7 +521,7 @@
   const ORDER = {High: 0, Medium: 1, Low: 2, 'Heads-Up': 3, 'No Change': 4};
   const STATUSES = ['Open', 'In progress', 'Fixed', 'Needs decision'];
   const COLOR = {High: 'var(--high)', Medium: 'var(--med)', Low: 'var(--low)'};
-  const DEFAULTS = {division: 'Colorado', community: 'All', view: 'division', ptype: 'All', prio: 'HM', group: true, state: 'todo', q: '', sel: null};
+  const DEFAULTS = {division: 'Colorado', community: 'All', view: 'division', ptype: 'All', prio: 'Open', group: true, state: 'todo', q: '', sel: null};
   const PRIO_MATCH = {HM: ['High', 'Medium'], Open: OPEN};
   // Page types arrive as text like "Neighborhood, Plan, Available Home"; split them so each finding counts under every page type it covers.
   const PT_MAP = {'Incentive (livetru)': 'Incentive', 'all pages': 'Site-wide', 'All page types': 'Site-wide'};
@@ -885,10 +956,32 @@
     $('si-who-name').textContent = CREDS.name || '';
   }
 
+  // Running list of notes divisions have left for Corporate, from every item's history (all divisions, ignores filters).
+  function renderComments() {
+    const feed = $('comment-feed'); if (!feed) return;
+    feed.replaceChildren();
+    const items = [];
+    for (const r of S.rows) {
+      const st = S.status.get(r.id);
+      if (!st) continue;
+      for (const h of (st.history || [])) if (h.note) items.push({r, h});
+    }
+    items.sort((a, b) => String(b.h.at).localeCompare(String(a.h.at)));
+    if (!items.length) { const li = document.createElement('li'); li.className = 'meta'; li.textContent = 'No division comments yet.'; feed.append(li); return; }
+    for (const {r, h} of items.slice(0, 200)) {
+      const li = document.createElement('li');
+      const top = document.createElement('span'); top.textContent = h.note;
+      const fix = String(r.finding || '').split(/(?<=[.!?])\s/)[0];
+      const meta = document.createElement('div'); meta.className = 'meta'; meta.dataset.uid = h.by || ''; meta.dataset.at = h.at;
+      meta.textContent = `${r.community} · ${fix.length > 90 ? fix.slice(0, 89) + '…' : fix} · ${(h.by && S.names[h.by]) || 'Someone'} · ${dateFmt(h.at)} · ${h.status}`;
+      li.append(top, meta); feed.append(li);
+    }
+  }
+
   function renderAll() {
     CORE = null;
     renderChanges();
-    renderSelects(); renderHeader(); renderTiles(); renderCharts(); renderList(); renderDetail(); renderAccess();
+    renderSelects(); renderHeader(); renderTiles(); renderCharts(); renderList(); renderDetail(); renderAccess(); renderComments();
   }
 
   // ---------- writing status ----------
@@ -978,7 +1071,7 @@
     if (ok) { $('d-saved').textContent = 'Saved'; toast(`${id} set to ${$('d-status').value}.`); }
   });
   let rz = null;
-  new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(renderCharts, 120); }).observe(document.querySelector('.grid2'));
+  new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(renderCharts, 120); }).observe($('chart-area'));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (S.rows.length) renderCharts(); });
 
   // ---------- load data ----------

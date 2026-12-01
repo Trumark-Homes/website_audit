@@ -330,7 +330,10 @@
     <div class="chips" role="group" aria-label="Status">
       <span class="chips-label">Status</span>
       <button class="chip plain" type="button" data-s="todo" aria-pressed="true">Still to do</button>
-      <button class="chip plain" type="button" data-s="Fixed" aria-pressed="false">Marked fixed</button>
+      <button class="chip plain" type="button" data-s="Open" aria-pressed="false">Open</button>
+      <button class="chip plain" type="button" data-s="In progress" aria-pressed="false">In progress</button>
+      <button class="chip plain" type="button" data-s="Needs decision" aria-pressed="false">Needs decision</button>
+      <button class="chip plain" type="button" data-s="Fixed" aria-pressed="false">Fixed</button>
       <button class="chip plain" type="button" data-s="all" aria-pressed="false">All</button>
       <span class="note" id="list-count"></span>
     </div>
@@ -564,11 +567,17 @@
   // ---------- filtering ----------
   const inScope = (r) => (S.f.division === 'All' || r.division === S.f.division) && (S.f.community === 'All' || r.community === S.f.community) && inLens(r);
   const inDivision = (r) => S.f.division === 'All' || r.division === S.f.division;
+  // Status filter: "Still to do" is everything not yet fixed; the other chips match the status options in the item panel.
+  const matchesState = (r) => {
+    if (S.f.state === 'todo') return !isFixed(r);
+    if (S.f.state === 'Fixed') return isFixed(r);
+    return (statusOf(r) || 'Open') === S.f.state;
+  };
   function listRows() {
     const q = S.f.q.trim().toLowerCase();
     return S.rows.filter((r) => inScope(r)
       && (PRIO_MATCH[S.f.prio] ? PRIO_MATCH[S.f.prio].includes(r.priority) : r.priority === S.f.prio)
-      && (r.priority === 'No Change' || S.f.state === 'all' || (S.f.state === 'Fixed' ? isFixed(r) : !isFixed(r)))
+      && (r.priority === 'No Change' || S.f.state === 'all' || matchesState(r))
       && (!q || [r.id, r.community, r.check_label, r.finding, r.found, r.owner, r.page_type, (S.status.get(r.id) || {}).note || ''].join(' ').toLowerCase().includes(q)))
       .sort((a, b) => ORDER[a.priority] - ORDER[b.priority] || a.community.localeCompare(b.community) || a.check_id.localeCompare(b.check_id));
   }

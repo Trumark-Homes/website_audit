@@ -258,7 +258,7 @@
     <button class="tile" type="button" data-prio="High" aria-pressed="false"><span class="tile-label">High</span><span class="tile-num" data-k="High">—</span><span class="tile-sub" data-sub="High">—</span><span class="tile-note">Trust, compliance or leads · 2 business days</span></button>
     <button class="tile" type="button" data-prio="Medium" aria-pressed="false"><span class="tile-label">Medium</span><span class="tile-num" data-k="Medium">—</span><span class="tile-sub" data-sub="Medium">—</span><span class="tile-note">SEO, accessibility, completeness · next review</span></button>
     <button class="tile" type="button" data-prio="Low" aria-pressed="false"><span class="tile-label">Low</span><span class="tile-num" data-k="Low">—</span><span class="tile-sub" data-sub="Low">—</span><span class="tile-note">Polish · within 30 days or batched</span></button>
-    <button class="tile" type="button" data-prio="Heads-Up" aria-pressed="false"><span class="tile-label">Heads-Up</span><span class="tile-num" data-k="Heads-Up">—</span><span class="tile-sub" data-sub="Heads-Up">—</span><span class="tile-note">Needs a decision · not counted as an issue</span></button>
+    <button class="tile" type="button" data-prio="Heads-Up" aria-pressed="false"><span class="tile-label">Decision Needed</span><span class="tile-num" data-k="Heads-Up">—</span><span class="tile-sub" data-sub="Heads-Up">—</span><span class="tile-note">A leader must decide · not counted as a page fix</span></button>
   </div>
 
   <section class="card" id="changes">
@@ -326,7 +326,7 @@
       <button class="chip" type="button" data-prio="High" data-p="High" aria-pressed="false">High</button>
       <button class="chip" type="button" data-prio="Medium" data-p="Medium" aria-pressed="false">Medium</button>
       <button class="chip" type="button" data-prio="Low" data-p="Low" aria-pressed="false">Low</button>
-      <button class="chip" type="button" data-prio="Heads-Up" data-p="Heads-Up" aria-pressed="false">Heads-Up</button>
+      <button class="chip" type="button" data-prio="Heads-Up" data-p="Heads-Up" aria-pressed="false">Decision Needed</button>
       <button class="chip" type="button" data-prio="No Change" data-p="No Change" aria-pressed="false">No Change</button>
     </div>
     <div class="chips" role="group" aria-label="Status">
@@ -501,7 +501,7 @@
       document.querySelectorAll(`.tile-num[data-k="${p}"]`).forEach((el) => { el.textContent = fmt(left); });
       document.querySelectorAll(`.tile-sub[data-sub="${p}"]`).forEach((el) => {
         const done = all.length - left;
-        el.textContent = p === 'Heads-Up' ? `${fmt(done)} of ${fmt(all.length)} resolved` : `still open · ${fmt(done)} of ${fmt(all.length)} fixed`;
+        el.textContent = p === 'Heads-Up' ? `${fmt(done)} of ${fmt(all.length)} decided` : `still open · ${fmt(done)} of ${fmt(all.length)} fixed`;
       });
     }
   }

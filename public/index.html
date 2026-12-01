@@ -250,6 +250,19 @@
   </div>
 
   <section class="panel" id="tab-overview" role="tabpanel" data-tab="overview">
+  <section class="card" id="what-we-check">
+    <h2>What we check</h2>
+    <p class="note">Each division's pages are checked against the same standard. Pages are grouped by type:</p>
+    <ul>
+      <li><b>Community</b> and <b>Neighborhood</b> pages</li>
+      <li><b>Plan</b> and <b>Available Home</b> pages</li>
+      <li><b>Incentive</b> pages, including rates and disclaimers</li>
+      <li><b>Pre-Qualify / FAQ</b> pages and lender details</li>
+      <li><b>Site-wide</b> items that appear on every page</li>
+    </ul>
+    <p class="note">Each finding gets one priority: <b>High</b> (fix within 2 business days), <b>Medium</b> (next review), <b>Low</b> (within 30 days), or <b>Decision Needed</b> (a leader must decide).</p>
+  </section>
+
   <header class="head" id="summary">
     <p class="mark">Trumark <span>Homes</span></p>
     <p class="eyebrow">Website audit · Run 2 · scanned <span id="run-date">—</span></p>
@@ -302,19 +315,6 @@
   </section>
 
   <section class="panel" id="tab-division" role="tabpanel" data-tab="division" hidden>
-  <section class="card" id="what-we-check">
-    <h2>What we check</h2>
-    <p class="note">Each division's pages are checked against the same standard. Pages are grouped by type:</p>
-    <ul>
-      <li><b>Community</b> and <b>Neighborhood</b> pages</li>
-      <li><b>Plan</b> and <b>Available Home</b> pages</li>
-      <li><b>Incentive</b> pages, including rates and disclaimers</li>
-      <li><b>Pre-Qualify / FAQ</b> pages and lender details</li>
-      <li><b>Site-wide</b> items that appear on every page</li>
-    </ul>
-    <p class="note">Each finding gets one priority: <b>High</b> (fix within 2 business days), <b>Medium</b> (next review), <b>Low</b> (within 30 days), or <b>Decision Needed</b> (a leader must decide).</p>
-  </section>
-
   <section class="card" id="fix-list">
     <h2>Fix list</h2>
     <p class="note">Tick <b>Done</b> when a fix is live on the site. Click a row to change its status, add a note, or see its history. Sign in with your name and the team passcode to make changes. Corporate Marketing confirms each fix in the next scan. <b>Division fixes</b> lists what your team can change. <b>Corporate &amp; vendor</b> lists shared template items, such as Homefiniti template changes with O'Neil. Repeated items are grouped; click a group to see each page.</p>
@@ -450,7 +450,7 @@
   const ORDER = {High: 0, Medium: 1, Low: 2, 'Heads-Up': 3, 'No Change': 4};
   const STATUSES = ['Open', 'In progress', 'Fixed', 'Needs decision'];
   const COLOR = {High: 'var(--high)', Medium: 'var(--med)', Low: 'var(--low)'};
-  const DEFAULTS = {division: 'Colorado', community: 'All', view: 'division', ptype: 'All', prio: 'HM', group: true, state: 'todo', q: '', sel: null};
+  const DEFAULTS = {division: 'Colorado', community: 'All', view: 'division', ptype: 'All', prio: 'Open', group: true, state: 'todo', q: '', sel: null};
   const PRIO_MATCH = {HM: ['High', 'Medium'], Open: OPEN};
   // Page types arrive as text like "Neighborhood, Plan, Available Home"; split them so each finding counts under every page type it covers.
   const PT_MAP = {'Incentive (livetru)': 'Incentive', 'all pages': 'Site-wide', 'All page types': 'Site-wide'};
@@ -978,7 +978,7 @@
     if (ok) { $('d-saved').textContent = 'Saved'; toast(`${id} set to ${$('d-status').value}.`); }
   });
   let rz = null;
-  new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(renderCharts, 120); }).observe(document.querySelector('.grid2'));
+  new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(renderCharts, 120); }).observe($('chart-area'));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (S.rows.length) renderCharts(); });
 
   // ---------- load data ----------

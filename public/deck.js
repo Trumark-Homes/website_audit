@@ -9,12 +9,12 @@
     High: 'EA7600', Medium: 'E5C91A', Low: '557B85', 'Heads-Up': '6E5FA6',
   };
   const BADGE_TEXT = {High: C.white, Medium: C.ink, Low: C.white, 'Heads-Up': C.white};
-  const BADGE = {High: 'HIGH', Medium: 'MED', Low: 'LOW', 'Heads-Up': 'HEADS-UP'};
+  const BADGE = {High: 'HIGH', Medium: 'MED', Low: 'LOW', 'Heads-Up': 'DECISION'};
   const LEGEND = [
     ['High', 'Fix within 2 business days. Accuracy or compliance risk, or it costs leads.'],
     ['Medium', 'Fix by the next review (14 days). The page works but underperforms.'],
     ['Low', 'Batch within 30 days. Polish and search.'],
-    ['Heads-Up', 'Look at by the next review. Needs a decision or a second look, not a page edit.'],
+    ['Decision Needed', 'Look at by the next review. Needs a decision or a second look, not a page edit.'],
   ];
   // Checks whose standard is still an open question. Shown so nobody fixes toward an unapproved rule.
   const PENDING = {
@@ -80,7 +80,7 @@
       const cell = (t, fill, color) => ({text: String(t), options: {fontFace: H, fontSize: 14, bold: true, align: 'center', fill: {color: fill || C.white}, color: color || C.text}});
       const trend = m.diff.baseline ? 'Baseline (first full run)' : `${m.diff.added} new · ${m.diff.resolved} cleared`;
       s.addTable([
-        ['Division', 'Neighborhoods', 'High', 'Medium', 'Low', 'Heads-Up', 'Meets standard', 'vs last run'].map(hdr),
+        ['Division', 'Neighborhoods', 'High', 'Medium', 'Low', 'Decision Needed', 'Meets standard', 'vs last run'].map(hdr),
         [cell(sc.label), cell(sc.communities), cell(sc.high, C.High, C.white), cell(sc.med, C.Medium, C.ink), cell(sc.low, C.Low, C.white),
           cell(sc.headsUp, C['Heads-Up'], C.white), cell(sc.passRate + '%'), {text: trend, options: {fontFace: B, fontSize: 11, align: 'center', color: C.muted}}],
       ], {x: 0.7, y: 1.65, w: 11.9, colW: [1.9, 1.5, 1.05, 1.05, 1.05, 1.15, 1.6, 2.5], rowH: [0.4, 0.55], border: {type: 'solid', pt: 0.75, color: C.line}, valign: 'middle'});
@@ -212,7 +212,7 @@
         const s = slide(c.name + (gi ? '  (continued)' : ''), sub, {small: true, titleW: 8.4});
         statNums(s, stats);
         s.addText(gi ? 'Fix this, continued' : 'Fix this', {x: 0.7, y: 1.5, w: 8, h: 0.35, fontFace: H, fontSize: 15, bold: true, color: C.ink, margin: 0});
-        if (!grp.length) s.addText('No High, Medium or Heads-Up items. Low items are on the next slide.', {x: 0.7, y: 1.98, w: 8, h: 0.3, fontFace: B, fontSize: 12, color: C.teal, margin: 0});
+        if (!grp.length) s.addText('No High, Medium or Decision Needed items. Low items are on the next slide.', {x: 0.7, y: 1.98, w: 8, h: 0.3, fontFace: B, fontSize: 12, color: C.teal, margin: 0});
         grp.forEach((it, i) => {
           const y = 1.98 + i * 0.8;
           n += 1;

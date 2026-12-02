@@ -234,13 +234,6 @@
     <label class="field">Community
       <select id="f-community" aria-label="Community"></select>
     </label>
-    <label class="field">View
-      <select id="f-view" aria-label="View">
-        <option value="division">Division fixes</option>
-        <option value="corporate">Corporate &amp; vendor</option>
-        <option value="all">Everything</option>
-      </select>
-    </label>
     <label class="field">Page type
       <select id="f-ptype" aria-label="Page type"></select>
     </label>
@@ -250,6 +243,18 @@
     <button class="btn" type="button" id="f-reset">Reset filters</button>
   </div>
 
+  <div class="signin" id="signin">
+    <label class="field" id="si-name-wrap">Your name
+      <input id="si-name" type="text" autocomplete="name" maxlength="80" placeholder="e.g. Krista H.">
+    </label>
+    <label class="field" id="si-pass-wrap">Team passcode
+      <input id="si-pass" type="password" autocomplete="current-password" maxlength="200">
+    </label>
+    <button class="btn primary" type="button" id="si-save">Sign in to edit</button>
+    <span class="signin-who" id="si-who" hidden>Editing as <b id="si-who-name"></b></span>
+    <button class="btn" type="button" id="si-out" hidden>Sign out</button>
+  </div>
+  <p class="notice" id="access-note" hidden></p>
   <section class="panel" id="tab-overview" role="tabpanel" data-tab="overview">
   <header class="head" id="summary">
     <p class="mark">Trumark <span>Homes</span></p>
@@ -305,18 +310,6 @@
   <section class="card" id="fix-list">
     <h2>Fix list</h2>
     <p class="note">Tick <b>Done</b> when a fix is live on the site. Click a row to change its status, add a note, or see its history. Sign in with your name and the team passcode to make changes. Corporate Marketing confirms each fix in the next scan. <b>Division fixes</b> lists what your team can change. <b>Corporate &amp; vendor</b> lists shared template items, such as Homefiniti template changes with O'Neil. Repeated items are grouped; click a group to see each page.</p>
-    <div class="signin" id="signin">
-      <label class="field" id="si-name-wrap">Your name
-        <input id="si-name" type="text" autocomplete="name" maxlength="80" placeholder="e.g. Krista H.">
-      </label>
-      <label class="field" id="si-pass-wrap">Team passcode
-        <input id="si-pass" type="password" autocomplete="current-password" maxlength="200">
-      </label>
-      <button class="btn primary" type="button" id="si-save">Sign in to edit</button>
-      <span class="signin-who" id="si-who" hidden>Editing as <b id="si-who-name"></b></span>
-      <button class="btn" type="button" id="si-out" hidden>Sign out</button>
-    </div>
-    <p class="notice" id="access-note" hidden></p>
     <div class="chips" role="group" aria-label="Priority">
       <span class="chips-label">Priority</span>
       <button class="chip plain" type="button" data-p="HM" aria-pressed="true">High &amp; Medium</button>
@@ -342,7 +335,7 @@
       <button class="chip plain" type="button" data-g="1" aria-pressed="true">Group repeated items</button>
       <button class="chip plain" type="button" data-g="0" aria-pressed="false">One row per finding</button>
     </div>
-    <div class="tablewrap">
+    <div class="tablewrap" id="division-wrap">
       <table class="fix">
         <thead>
           <tr>
@@ -363,19 +356,20 @@
 
     <div class="detail" id="detail" hidden>
       <div class="detail-head">
-        <h3>Item details</h3>
+        <h3>Fix details</h3>
         <button class="btn" type="button" id="d-close">Close</button>
       </div>
       <div class="detail-grid">
         <dl class="kv">
           <dt>Community</dt><dd id="d-community"></dd>
           <dt>Page type</dt><dd id="d-ptype"></dd>
-          <dt>Fix</dt><dd id="d-fix"></dd>
-          <dt>Expected</dt><dd id="d-expected"></dd>
-          <dt>Found</dt><dd class="long" id="d-found"></dd>
-          <dt>Pages</dt><dd class="long" id="d-source"></dd>
+          <dt>What to fix</dt><dd id="d-fix"></dd>
+          <dt>Why it matters</dt><dd id="d-why"></dd>
+          <dt>Should say or show</dt><dd id="d-expected"></dd>
+          <dt>Currently shows</dt><dd class="long" id="d-found"></dd>
+          <dt>Where it appears</dt><dd class="long" id="d-source"></dd>
           <dt>Open the page</dt><dd id="d-link"></dd>
-          <dt>Owner</dt><dd id="d-owner"></dd>
+          <dt>Who fixes it</dt><dd id="d-owner"></dd>
         </dl>
         <div class="update" id="d-update">
           <h4>Update status</h4>
@@ -405,6 +399,53 @@
   </section>
 
   <section class="panel" id="tab-corporate" role="tabpanel" data-tab="corporate" hidden>
+  <section class="card" id="corp-fixes">
+    <h2>Corporate fix list</h2>
+    <p class="note">Fixes owned by Corporate Marketing, including Homefiniti template work. Division fixes are on the Division Fixes tab.</p>
+    <div class="chips" role="group" aria-label="Priority">
+      <span class="chips-label">Priority</span>
+      <button class="chip plain" type="button" data-p="HM" aria-pressed="true">High &amp; Medium</button>
+      <button class="chip plain" type="button" data-p="Open" aria-pressed="false">All open</button>
+      <button class="chip" type="button" data-prio="High" data-p="High" aria-pressed="false">High</button>
+      <button class="chip" type="button" data-prio="Medium" data-p="Medium" aria-pressed="false">Medium</button>
+      <button class="chip" type="button" data-prio="Low" data-p="Low" aria-pressed="false">Low</button>
+      <button class="chip" type="button" data-prio="Heads-Up" data-p="Heads-Up" aria-pressed="false">Decision Needed</button>
+      <button class="chip" type="button" data-prio="No Change" data-p="No Change" aria-pressed="false">No Change</button>
+    </div>
+    <div class="chips" role="group" aria-label="Status">
+      <span class="chips-label">Status</span>
+      <button class="chip plain" type="button" data-s="todo" aria-pressed="true">Still to do</button>
+      <button class="chip plain" type="button" data-s="Open" aria-pressed="false">Open</button>
+      <button class="chip plain" type="button" data-s="In progress" aria-pressed="false">In progress</button>
+      <button class="chip plain" type="button" data-s="Needs decision" aria-pressed="false">Needs decision</button>
+      <button class="chip plain" type="button" data-s="Fixed" aria-pressed="false">Fixed</button>
+      <button class="chip plain" type="button" data-s="all" aria-pressed="false">All</button>
+      <span class="note" id="corp-list-count"></span>
+    </div>
+    <div class="chips" role="group" aria-label="Layout">
+      <span class="chips-label">Layout</span>
+      <button class="chip plain" type="button" data-g="1" aria-pressed="true">Group repeated items</button>
+      <button class="chip plain" type="button" data-g="0" aria-pressed="false">One row per finding</button>
+    </div>
+    <div class="tablewrap" id="corp-wrap">
+      <table class="fix">
+        <thead>
+          <tr>
+            <th scope="col" class="c-done">Done</th>
+            <th scope="col">Items</th>
+            <th scope="col">Priority</th>
+            <th scope="col">Community</th>
+            <th scope="col">What to fix</th>
+            <th scope="col">Who</th>
+            <th scope="col">Fix by</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody id="corp-rows"><tr><td colspan="8" class="empty">Loading the run 2 findings…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="card" id="presentation">
     <h2>Presentation</h2>
     <p class="note">Builds the division audit deck (PowerPoint) for the whole division, whatever the view is set to.</p>
@@ -495,7 +536,7 @@
   const ORDER = {High: 0, Medium: 1, Low: 2, 'Heads-Up': 3, 'No Change': 4};
   const STATUSES = ['Open', 'In progress', 'Fixed', 'Needs decision'];
   const COLOR = {High: 'var(--high)', Medium: 'var(--med)', Low: 'var(--low)'};
-  const DEFAULTS = {division: 'Colorado', community: 'All', view: 'division', ptype: 'All', prio: 'Open', group: true, state: 'todo', q: '', sel: null};
+  const DEFAULTS = {division: 'Colorado', community: 'All', ptype: 'All', prio: 'Open', group: true, state: 'todo', q: '', sel: null};
   const PRIO_MATCH = {HM: ['High', 'Medium'], Open: OPEN};
   // Page types arrive as text like "Neighborhood, Plan, Available Home"; split them so each finding counts under every page type it covers.
   const PT_MAP = {'Incentive (livetru)': 'Incentive', 'all pages': 'Site-wide', 'All page types': 'Site-wide'};
@@ -507,7 +548,9 @@
     const o = String(r.owner || '').toLowerCase(), d = String(r.division || '').toLowerCase();
     return d && o.includes(d) ? 'division' : 'corporate';
   };
-  const inLens = (r) => (S.f.view === 'all' || audienceOf(r) === 'both' || audienceOf(r) === S.f.view) && (S.f.ptype === 'All' || ptypesOf(r).includes(S.f.ptype));
+  // Division list: division-owned fixes plus No Change rows. Corporate list: Corporate Marketing-only fixes (division + corporate stays with the division).
+  const inAud = (r, aud) => (aud === 'corporate' ? audienceOf(r) === 'corporate' : audienceOf(r) !== 'corporate');
+  const inLens = (r) => inAud(r, 'division') && (S.f.ptype === 'All' || ptypesOf(r).includes(S.f.ptype));
   const openGroups = new Set();
   const S = {rows: [], cov: [], pages: [], prev: null, apiFailed: false, badPass: false, gotStatus: false, status: new Map(), f: {...DEFAULTS}, db: null, user: null, uid: null, canWrite: null, readOnly: false, pending: new Set(), names: {}};
   const $ = (id) => document.getElementById(id);
@@ -535,7 +578,8 @@
   const model = () => AuditCore.model({rows: S.rows, cov: S.cov, pages: S.pages, status: S.status, prev: S.prev, names: S.names, division: S.f.division, community: S.f.community, today: new Date()});
 
   // ---------- filtering ----------
-  const inScope = (r) => (S.f.division === 'All' || r.division === S.f.division) && (S.f.community === 'All' || r.community === S.f.community) && inLens(r);
+  const inScopeFor = (r, aud) => (S.f.division === 'All' || r.division === S.f.division) && (S.f.community === 'All' || r.community === S.f.community) && inAud(r, aud) && (S.f.ptype === 'All' || ptypesOf(r).includes(S.f.ptype));
+  const inScope = (r) => inScopeFor(r, 'division');
   const inDivision = (r) => S.f.division === 'All' || r.division === S.f.division;
   // Status filter: "Still to do" is everything not yet fixed; the other chips match the status options in the item panel.
   const matchesState = (r) => {
@@ -543,9 +587,9 @@
     if (S.f.state === 'Fixed') return isFixed(r);
     return (statusOf(r) || 'Open') === S.f.state;
   };
-  function listRows() {
+  function listRows(aud = 'division') {
     const q = S.f.q.trim().toLowerCase();
-    return S.rows.filter((r) => inScope(r)
+    return S.rows.filter((r) => inScopeFor(r, aud)
       && (PRIO_MATCH[S.f.prio] ? PRIO_MATCH[S.f.prio].includes(r.priority) : r.priority === S.f.prio)
       && (r.priority === 'No Change' || S.f.state === 'all' || matchesState(r))
       && (!q || [r.id, r.community, r.check_label, r.finding, r.found, r.owner, r.page_type, (S.status.get(r.id) || {}).note || ''].join(' ').toLowerCase().includes(q)))
@@ -594,7 +638,6 @@
     cSel.replaceChildren(new Option('All communities', 'All'), ...comms.map((c) => new Option(c, c)));
     if (!comms.includes(S.f.community)) S.f.community = 'All';
     cSel.value = S.f.community;
-    $('f-view').value = S.f.view;
     const pSel = $('f-ptype');
     const pts = [...new Set(S.rows.filter(inDivision).flatMap(ptypesOf))].sort((a, b) => (PT_ORDER.indexOf(a) + 1 || 99) - (PT_ORDER.indexOf(b) + 1 || 99) || a.localeCompare(b));
     pSel.replaceChildren(new Option('All page types', 'All'), ...pts.map((x) => new Option(x, x)));
@@ -677,13 +720,17 @@
     return span;
   }
 
+  const LIST = {division: {tbody: 'rows', count: 'list-count', aud: 'division'}, corporate: {tbody: 'corp-rows', count: 'corp-list-count', aud: 'corporate'}};
   function renderList() {
     document.querySelectorAll('.chip[data-p]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.p === S.f.prio)));
     document.querySelectorAll('.chip[data-s]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.s === S.f.state)));
     document.querySelectorAll('.chip[data-g]').forEach((c) => c.setAttribute('aria-pressed', String((c.dataset.g === '1') === S.f.group)));
-    const rows = listRows();
-    $('list-count').textContent = `${fmt(rows.length)} shown`;
-    const tbody = $('rows');
+    renderTable('division'); renderTable('corporate');
+  }
+  function renderTable(key) {
+    const rows = listRows(LIST[key].aud);
+    $(LIST[key].count).textContent = `${fmt(rows.length)} shown`;
+    const tbody = $(LIST[key].tbody);
     tbody.replaceChildren();
     if (!S.rows.length) return;
     if (!rows.length) {
@@ -795,10 +842,19 @@
     });
   }
 
+  const WHY = {
+    High: 'Affects leads or compliance. Buyers or partners could act on wrong information.',
+    Medium: 'Affects search visibility and accessibility.',
+    Low: 'Polish. Fix when the batch is reviewed.',
+    'Heads-Up': 'A leader must decide the rule before this can be fixed.',
+    'No Change': 'Meets the standard. Nothing to fix.'
+  };
   function renderDetail() {
     const r = S.f.sel ? S.rows.find((x) => x.id === S.f.sel) : null;
     $('detail').hidden = !r;
     if (!r) return;
+    $(audienceOf(r) === 'corporate' ? 'corp-wrap' : 'division-wrap').after($('detail'));
+    $('d-why').textContent = WHY[r.priority] || '—';
     $('d-community').textContent = r.community;
     $('d-ptype').textContent = r.page_type;
     $('d-fix').textContent = r.finding;
@@ -987,7 +1043,6 @@
   // ---------- events ----------
   $('f-division').addEventListener('change', (e) => { S.f.division = e.target.value; S.f.community = 'All'; S.f.sel = null; renderAll(); });
   $('f-community').addEventListener('change', (e) => { S.f.community = e.target.value; S.f.sel = null; renderAll(); });
-  $('f-view').addEventListener('change', (e) => { S.f.view = e.target.value; S.f.sel = null; renderAll(); });
   $('f-ptype').addEventListener('change', (e) => { S.f.ptype = e.target.value; S.f.sel = null; renderAll(); });
   document.querySelectorAll('.chip[data-g]').forEach((c) => c.addEventListener('click', () => { S.f.group = c.dataset.g === '1'; S.f.sel = null; renderList(); renderDetail(); }));
   $('low-note').addEventListener('click', (e) => { if (e.target.closest('#show-low')) { S.f.prio = 'Low'; S.f.sel = null; renderAll(); } });
@@ -1000,10 +1055,10 @@
   }));
   document.querySelectorAll('.chip[data-p]').forEach((c) => c.addEventListener('click', () => { S.f.prio = c.dataset.p; S.f.sel = null; renderAll(); }));
   document.querySelectorAll('.chip[data-s]').forEach((c) => c.addEventListener('click', () => { S.f.state = c.dataset.s; S.f.sel = null; renderList(); renderDetail(); }));
-  $('rows').addEventListener('change', async (e) => {
+  for (const tb of ['rows', 'corp-rows']) $(tb).addEventListener('change', async (e) => {
     const gcb = e.target.closest('input[type=checkbox][data-group]');
     if (gcb) {
-      const rs = listRows().filter((r) => r.check_id + '|' + r.priority === gcb.dataset.group && actionable(r));
+      const rs = listRows(e.target.closest('tbody').id === 'corp-rows' ? 'corporate' : 'division').filter((r) => r.check_id + '|' + r.priority === gcb.dataset.group && actionable(r));
       const target = gcb.checked ? 'Fixed' : 'Open';
       let n = 0;
       for (const r of rs) { if ((statusOf(r) === 'Fixed') === gcb.checked) continue; if (await writeStatus(r.id, target, null)) n++; else break; }
@@ -1016,7 +1071,7 @@
     const ok = await writeStatus(id, cb.checked ? 'Fixed' : 'Open', null);
     if (ok) toast(cb.checked ? `${id} marked fixed.` : `${id} reopened.`);
   });
-  $('rows').addEventListener('click', (e) => {
+  for (const tb of ['rows', 'corp-rows']) $(tb).addEventListener('click', (e) => {
     if (e.target.closest('.c-done')) return;
     const g = e.target.closest('tr[data-group]');
     if (g) { const k = g.dataset.group; if (openGroups.has(k)) openGroups.delete(k); else openGroups.add(k); renderList(); return; }
@@ -1026,7 +1081,7 @@
     renderList(); renderDetail();
     if (S.f.sel) $('detail').scrollIntoView({behavior: 'auto', block: 'nearest'});
   });
-  $('rows').addEventListener('keydown', (e) => {
+  for (const tb of ['rows', 'corp-rows']) $(tb).addEventListener('keydown', (e) => {
     const g = e.target.closest('tr[data-group]');
     if (g && !e.target.matches('input') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const k = g.dataset.group; if (openGroups.has(k)) openGroups.delete(k); else openGroups.add(k); renderList(); return; }
     const tr = e.target.closest('tr[data-id]');
